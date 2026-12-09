@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b9001b">
+<title>Dinshaw Ice Cream | Agency Portal</title>
+<style>
+:root{--red:#bd001c;--red2:#ed1734;--wine:#650013;--gold:#ffd23f;--cream:#fff8ef;--ink:#29191a;--muted:#776365;--line:#f0ddd4;--green:#167a4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+.topbar{background:#790015;color:#ffe9e4;text-align:center;padding:7px 12px;font-size:12px;letter-spacing:.4px}
+header{position:sticky;top:0;z-index:30;background:#b9001b;color:white;box-shadow:0 8px 25px #43000f2b}
+.nav{max-width:1240px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:italic 800 29px Georgia,serif;letter-spacing:-1px;color:white;line-height:1}.logo small{display:block;text-align:center;font:800 10px Arial;letter-spacing:3px;margin-top:3px}
+.navlinks{display:flex;gap:24px;align-items:center}.navlinks a{font-size:13px;font-weight:800;color:#fff}.navlinks a:hover{color:var(--gold)}
+.navright{display:flex;align-items:center;gap:10px}.pill{border:0;border-radius:99px;background:var(--gold);padding:11px 17px;font-weight:900;color:#371600;cursor:pointer}
+.menu{display:none;background:transparent;border:1px solid #ffffff80;color:white;border-radius:10px;padding:8px 12px}
+.hero{min-height:610px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 43%,#fff 0%,#ffffff00 31%),linear-gradient(115deg,#68c9f5 0%,#d8f3ff 47%,#ffe4c5 100%);isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;bottom:-105px;left:-5%;width:110%;height:210px;border-radius:50% 50% 0 0;background:linear-gradient(#ffe6cb,#fff6e9)}
+.hero-inner{max-width:1240px;margin:auto;min-height:610px;padding:70px 22px 105px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:24px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#ffffffc9;border:1px solid white;color:var(--red);border-radius:99px;padding:9px 14px;font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+h1{font:900 clamp(52px,6.7vw,88px)/.94 Georgia,serif;color:var(--red);letter-spacing:-3px;margin:22px 0 12px;text-shadow:2px 3px white,0 12px 22px #9d001a26}
+h1 span{display:block;font:900 .39em/1.2 system-ui;color:#164b84;letter-spacing:1px;margin-top:13px}
+.hero-copy>p{max-width:500px;color:#553f3d;font-size:17px;line-height:1.7}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:99px;padding:13px 20px;display:inline-flex;justify-content:center;align-items:center;gap:9px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 6px 0 #780014}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #780014}.btn-red{background:linear-gradient(135deg,#f12b43,#b9001b);color:white}.btn-gold{background:var(--gold);color:#351800;box-shadow:0 6px 0 #a56c00}.btn-gold:hover{box-shadow:0 9px 0 #a56c00}
+.scene-wrap{height:460px;position:relative;perspective:900px}.scene-label{position:absolute;z-index:2;padding:11px 15px;border-radius:14px;background:#fff;color:var(--red);font-weight:900;box-shadow:0 12px 30px #50231925}.label-a{top:34px;right:5px;transform:rotate(6deg)}.label-b{bottom:30px;left:0;transform:rotate(-6deg)}
+#iceScene{width:100%;height:100%;display:block;outline:none}
+.scene-hint{position:absolute;bottom:2px;right:15px;color:#755c58;font-size:11px}
+.section{max-width:1240px;margin:auto;padding:76px 22px}.section-head{text-align:center;margin-bottom:34px}.section-head .over{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.section-head h2{margin:10px 0;color:var(--red);font-size:clamp(30px,4vw,43px)}.section-head p{margin:0;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer}.filter.active,.filter:hover{background:var(--red);color:white;border-color:var(--red)}.search{border:1px solid var(--line);border-radius:99px;padding:10px 15px;background:white;min-width:220px;outline-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:#fff;border:1px solid #f2e2d9;border-radius:23px;padding:17px;box-shadow:0 10px 25px #632b1a12;transition:.28s;position:relative;overflow:hidden}.product:hover{transform:translateY(-8px) rotateX(3deg);box-shadow:0 20px 36px #632b1a20}.product-art{height:155px;display:grid;place-items:center;font-size:90px;filter:drop-shadow(0 13px 9px #59301e35);transition:.25s}.product:hover .product-art{transform:translateZ(20px) rotate(-7deg) scale(1.08)}.product h3{margin:7px 0 5px;font-size:17px}.product p{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px;margin:0}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}.category{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--red);background:#fff0f0;border-radius:99px;padding:7px 9px}.add{border:0;border-radius:99px;background:var(--red);color:white;padding:9px 13px;font-weight:900;cursor:pointer}.add:hover{background:var(--wine)}
+.strip{background:linear-gradient(110deg,#970018,#e31a35);color:white}.strip-inner{max-width:1240px;margin:auto;padding:34px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{text-align:center;padding:10px}.feature b{display:block;font-size:15px;margin:7px 0}.feature span{font-size:12px;color:#ffe1dd}.feature i{font-style:normal;font-size:29px}
+.agency{background:linear-gradient(135deg,#fff0d8,#fff);border:1px solid #f2dfd1;border-radius:28px;padding:40px;text-align:center;box-shadow:0 15px 40px #632b1a12}.agency h2{color:var(--red);font-size:35px;margin:10px 0}.agency p{color:var(--muted);line-height:1.7;max-width:700px;margin:0 auto 22px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}.contact-info,.form-card{background:white;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 10px 28px #632b1a10}.contact-info h3{color:var(--red);margin-top:0}.info-row{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.info-row:last-child{border:0}.info-row b{display:block;margin-bottom:4px}.form-card label{display:block;font-size:12px;font-weight:800;margin:9px 0 5px}.form-card input,.form-card textarea,.form-card select{width:100%;padding:12px;border:1px solid #ead8d0;border-radius:10px;background:#fffdfb;outline-color:var(--red)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{background:#4c0713;color:#ffe9e3;padding:30px 22px}.foot{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.foot strong{font:italic bold 25px Georgia}.foot small{color:#e9b9b6}.foot a{font-size:12px;margin-left:15px}
+.cart-fab{position:fixed;right:20px;bottom:20px;z-index:40;border:0;border-radius:99px;background:var(--gold);color:#321400;padding:14px 18px;font-weight:950;box-shadow:0 8px 25px #4b001f45;cursor:pointer}.count{background:var(--red);color:white;border-radius:99px;padding:3px 7px;margin-left:5px}
+.overlay{display:none;position:fixed;inset:0;background:#17030bd9;z-index:60;place-items:center;padding:16px}.overlay.show{display:grid}.dialog{width:min(570px,100%);max-height:90vh;overflow:auto;background:#fffaf5;border-radius:22px;padding:25px;box-shadow:0 25px 80px #0005;position:relative}.dialog h2{color:var(--red);margin:0 0 12px}.x{position:absolute;right:15px;top:10px;border:0;background:none;font-size:27px;cursor:pointer}.cart-line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px;gap:10px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:#ffe5dc;border-radius:7px;padding:4px 9px;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:950;font-size:18px;padding:17px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;z-index:80;bottom:85px;left:50%;transform:translateX(-50%);background:#25151a;color:white;padding:12px 17px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:900px){.navlinks{display:none;position:absolute;top:61px;left:0;right:0;background:#a90019;padding:20px;flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.navright .pill{display:none}.hero-inner{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero-copy>p{margin:auto}.actions{justify-content:center}.scene-wrap{height:390px}.grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.hero-inner{padding-left:17px;padding-right:17px}.scene-wrap{height:310px}.grid{gap:10px}.product{padding:12px}.product-art{height:105px;font-size:65px}.product h3{font-size:14px}.product p{font-size:11px}.strip-inner{grid-template-columns:repeat(2,1fr)}.section{padding:55px 15px}.agency{padding:27px 17px}.agency h2{font-size:27px}.form-row{grid-template-columns:1fr}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar">WELCOME TO YOUR DINShaw ICE CREAM AGENCY • RETAILER ENQUIRIES & ORDER REQUESTS</div>
+<header><div class="nav">
+<a class="logo" href="#home">Dinshaw<small>ICE CREAM</small></a>
+<button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+<nav class="navlinks" id="navlinks"><a href="#home">HOME</a><a href="#products">PRODUCTS</a><a href="#retailers">RETAILERS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+<div class="navright"><button class="pill" onclick="openCart()">🛒 Order Basket <span id="navCount">0</span></button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="hero-copy"><span class="kicker">❄ Freshly frozen • Happily delivered</span><h1>Dinshaw<span>ICE CREAM AGENCY</span></h1>
+<p>Your local connection to delightful frozen treats. Explore the range, add products to your order basket and send an enquiry to our agency team.</p>
+<div class="actions"><a class="btn btn-red" href="#products">Explore Products <b>➜</b></a><a class="btn btn-gold" href="#contact">Contact Agency</a></div>
+</div>
+<div class="scene-wrap"><div class="scene-label label-a">🍓 A scoop of happiness</div><div class="scene-label label-b">✨ Made for happy moments</div><canvas id="iceScene" aria-label="Interactive 3D ice cream sundae"></canvas><div class="scene-hint">Drag to rotate • Scroll to zoom</div></div>
+</div></section>
+<section class="section" id="products"><div class="section-head"><div class="over">Our product range</div><h2>Discover Your Favourites</h2><p>Browse the sample catalogue and add items to your order basket.</p></div>
+<div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Scoops">Scoops</button><button class="filter" data-cat="Cones">Cones</button><button class="filter" data-cat="Bars">Bars</button><button class="filter" data-cat="Family Packs">Family Packs</button></div><input class="search" id="search" placeholder="Search products..." aria-label="Search products"></div>
+<div class="grid" id="productGrid"></div>
+</section>
+<section class="strip" id="about"><div class="strip-inner">
+<div class="feature"><i>🧊</i><b>Frozen Handling</b><span>Careful cold-chain practices</span></div><div class="feature"><i>🍨</i><b>Product Variety</b><span>Choices for every occasion</span></div><div class="feature"><i>🤝</i><b>Retailer Connect</b><span>Local business partnership</span></div><div class="feature"><i>🚚</i><b>Agency Support</b><span>Order coordination</span></div>
+</div></section>
+<section class="section" id="retailers"><div class="agency"><div class="over">For shops & retailers</div><h2>Let's Grow Together</h2><p>Interested in stocking Dinshaw ice cream? Send your details through the enquiry form. Our agency team can follow up about product availability, order quantities and delivery arrangements.</p><a href="#contact" class="btn btn-red">Become a Retail Partner ➜</a></div></section>
+<section class="section" id="contact"><div class="section-head"><div class="over">Get in touch</div><h2>Contact Our Agency</h2><p>Use the form to prepare an enquiry for your agency.</p></div>
+<div class="contact-grid"><div class="contact-info"><h3>Agency Information</h3><p class="notice">Replace the sample details below with your actual agency contact information before publishing.</p><div class="info-row"><b>📍 Agency Address</b><span>[Enter your agency address]</span></div><div class="info-row"><b>📞 Phone / WhatsApp</b><span>[Enter your business number]</span></div><div class="info-row"><b>✉ Email</b><span>[Enter your agency email]</span></div><div class="info-row"><b>🕘 Business Hours</b><span>[Enter working days and hours]</span></div></div>
+<form class="form-card" id="enquiryForm"><div class="form-row"><div><label for="name">Your name *</label><input id="name" name="name" required placeholder="Name"></div><div><label for="phone">Mobile number *</label><input id="phone" name="phone" required type="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile"></div></div><label for="type">Enquiry type</label><select id="type" name="type"><option>Retailer / dealership enquiry</option><option>Product enquiry</option><option>Order enquiry</option><option>Other</option></select><label for="message">Message *</label><textarea id="message" name="message" required rows="4" placeholder="Tell us what you need..."></textarea><button class="btn btn-red" type="submit">Prepare Enquiry <b>➜</b></button><p class="notice">This demo prepares an email draft using your device's email app. It does not send or store enquiries on a server.</p></form></div>
+</section>
+</main>
+<footer><div class="foot"><div><strong>Dinshaw Ice Cream Agency</strong><br><small>Sweet moments. Happy memories.</small></div><div><a href="#home">Home</a><a href="#products">Products</a><a href="#contact">Contact</a></div><small>© <span id="year"></span> Agency website</small></div></footer>
+<button class="cart-fab" onclick="openCart()">🛒 Basket <span class="count" id="cartCount">0</span></button>
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Order basket"><div class="dialog"><button class="x" onclick="closeCart()" aria-label="Close">×</button><h2>Your Order Basket</h2><div id="cartItems"></div><div class="total"><span>Items</span><span id="totalItems">0</span></div><p class="notice">This is a front-end order request demo. Product prices and availability are not configured. Confirm rates and stock with the agency before accepting an order.</p><button class="btn btn-red" onclick="checkout()">Send Order Enquiry ➜</button></div></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.getElementById('iceScene');
+try{
+ const scene=new THREE.Scene();scene.background=null;
+ const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,2.4,8.5);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene.add(new THREE.HemisphereLight(0xffffff,0xb56a50,2.2));
+ const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(4,7,6);key.castShadow=true;scene.add(key);
+ const fill=new THREE.PointLight(0xffc2a4,35,20);fill.position.set(-4,2,3);scene.add(fill);
+ const group=new THREE.Group();scene.add(group);
+ const mat=(color,rough=.3,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+ const glass=new THREE.MeshPhysicalMaterial({color:0xffe5e5,roughness:.12,metalness:.05,transmission:.18,transparent:true,opacity:.86,thickness:.6});
+ const bowl=new THREE.Mesh(new THREE.SphereGeometry(1,64,48,0,Math.PI*2,0,Math.PI*.52),glass);bowl.scale.set(1.65,.8,1.25);bowl.position.y=-1.05;bowl.rotation.x=Math.PI; bowl.castShadow=true;group.add(bowl);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.5,.09,16,80),mat(0xffffff,.15,.18));rim.scale.set(1.08,.72,.84);rim.position.y=-.48;group.add(rim);
+ const scoopMats=[mat(0xf0527b,.34),mat(0x6a3826,.3),mat(0xffd18a,.38)];
+ const positions=[[-.78,.35,.08],[.72,.48,.02],[0,1.0,-.22]];
+ positions.forEach((p,i)=>{const s=new THREE.Mesh(new THREE.IcosahedronGeometry(.88,5),scoopMats[i]);s.position.set(...p);s.scale.set(1,1.02,.92);s.castShadow=true;s.receiveShadow=true;group.add(s);
+  for(let j=0;j<18;j++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.025,8,8),mat(i===1?0xf3c16b:0xffffff,.5));const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI;dot.position.set(p[0]+.85*Math.sin(b)*Math.cos(a),p[1]+.82*Math.cos(b),p[2]+.8*Math.sin(b)*Math.sin(a));group.add(dot)}
+ });
+ const syrup=new THREE.Mesh(new THREE.TorusKnotGeometry(.53,.045,120,12,2,3),mat(0x5b2117,.2));syrup.position.set(.1,1.72,.25);syrup.rotation.x=1.2;group.add(syrup);
+ const waferMat=mat(0xd89a4e,.6);for(let i=0;i<2;i++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.75,16),waferMat);w.position.set(.72+i*.28,1.6,-.35);w.rotation.z=-.28+i*.3;w.castShadow=true;group.add(w)}
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.23}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.9;scene.add(floor);
+ let dragging=false,lastX=0,lastY=0,rotX=0,rotY=0,zoom=8.5;
+ canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY});
+ canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(6,Math.min(11,zoom+e.deltaY*.008));},{passive:false});
+ function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+ function animate(t){requestAnimationFrame(animate);if(!dragging){rotY+=.003}group.rotation.y=rotY;group.rotation.x=Math.max(-.45,Math.min(.45,rotX))+Math.sin(t*.0008)*.035;group.position.y=Math.sin(t*.0013)*.09;camera.position.z+=(zoom-camera.position.z)*.08;renderer.render(scene,camera)}animate(0);
+}catch(err){canvas.outerHTML='<div style="height:100%;display:grid;place-items:center;font-size:110px">🍨</div>';console.warn('3D scene unavailable:',err)}
+</script>
+<script>
+const products=[
+ {id:1,name:'Classic Scoops',cat:'Scoops',emoji:'🍨',desc:'A classic dessert favourite for every occasion.'},
+ {id:2,name:'Fruit Cones',cat:'Cones',emoji:'🍦',desc:'A crisp cone with a creamy frozen treat.'},
+ {id:3,name:'Chocolate Bars',cat:'Bars',emoji:'🍫',desc:'A rich chocolate-style frozen snack.'},
+ {id:4,name:'Family Tub',cat:'Family Packs',emoji:'🥡',desc:'A sharing-size treat for family moments.'},
+ {id:5,name:'Strawberry Scoop',cat:'Scoops',emoji:'🍓',desc:'A fruity favourite for a refreshing break.'},
+ {id:6,name:'Crunchy Cone',cat:'Cones',emoji:'🍦',desc:'A fun cone treat for all ages.'},
+ {id:7,name:'Choco Stick',cat:'Bars',emoji:'🍡',desc:'A handy frozen treat on a stick.'},
+ {id:8,name:'Party Pack',cat:'Family Packs',emoji:'🎉',desc:'A larger pack for celebrations and get-togethers.'}
+];
+let cart=JSON.parse(localStorage.getItem('dinshawCart')||'{}'),category='All';
+const grid=document.getElementById('productGrid');
+function renderProducts(){const q=document.getElementById('search').value.toLowerCase();const shown=products.filter(p=>(category==='All'||p.cat===category)&&(p.name+' '+p.cat).toLowerCase().includes(q));grid.innerHTML=shown.map(p=>`<article class="product"><div class="product-art">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="category">${p.cat.toUpperCase()}</span><button class="add" onclick="addToCart(${p.id})">＋ Add</button></div></article>`).join('')||'<p>No matching products found.</p>'}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts()});
+document.getElementById('search').addEventListener('input',renderProducts);
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function save(){localStorage.setItem('dinshawCart',JSON.stringify(cart));['cartCount','navCount'].forEach(id=>document.getElementById(id).textContent=count())}
+window.addToCart=id=>{cart[id]=(cart[id]||0)+1;save();toast('Added to your basket')};
+window.openCart=()=>{renderCart();document.getElementById('cartOverlay').classList.add('show')};
+window.closeCart=()=>document.getElementById('cartOverlay').classList.remove('show');
+function renderCart(){const el=document.getElementById('cartItems');const entries=Object.entries(cart).filter(([id,q])=>q>0);el.innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-line"><b>${p.emoji} ${p.name}</b><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">＋</button></div></div>`}).join(''):'<p>Your basket is empty. Add products from the catalogue.</p>';document.getElementById('totalItems').textContent=count()}
+window.changeQty=(id,d)=>{cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderCart()};
+window.checkout=()=>{if(!count()){toast('Your basket is empty');return}const lines=Object.entries(cart).map(([id,q])=>`${products.find(p=>p.id==id).name} x ${q}`).join('%0D%0A');const subject=encodeURIComponent('Dinshaw Agency - Order Enquiry');const body=encodeURIComponent('Hello, I would like to enquire about the following products:\n'+decodeURIComponent(lines)+'\n\nPlease confirm availability and rates.\nName:\nMobile:');window.location.href=`mailto:?subject=${subject}&body=${body}`};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)}
+document.getElementById('enquiryForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const subject=encodeURIComponent('Dinshaw Agency Enquiry - '+d.get('type'));const body=encodeURIComponent(`Name: ${d.get('name')}\nMobile: ${d.get('phone')}\nEnquiry: ${d.get('type')}\nMessage: ${d.get('message')}`);window.location.href=`mailto:?subject=${subject}&body=${body}`});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+document.getElementById('cartOverlay').addEventListener('click',e=>{if(e.target.id==='cartOverlay')closeCart()});
+document.getElementById('year').textContent=new Date().getFullYear();renderProducts();save();
+</script>
+</body></html>
